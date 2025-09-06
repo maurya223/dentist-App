@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Blogs</h2>
+<div class="row">
+    {% for blog in blogs %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow">
+            {% if blog.image %}
+            <img src="{{ blog.image.url }}" class="card-img-top" height="200">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ blog.title }}</h5>
+                <p class="text-muted">Category: {{ blog.get_category_display }}</p>
+                <p>{{ blog.truncated_summary }}</p>
+                <a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No blogs available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

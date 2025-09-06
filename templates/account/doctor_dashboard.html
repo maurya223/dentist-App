@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Doctor Dashboard</h2>
+<p>Welcome, Dr. {{ request.user.first_name }} {{ request.user.last_name }}</p>
+
+<div class="card p-3 shadow">
+    <h4>Your Profile</h4>
+    <p>Email: {{ request.user.email }}</p>
+    <p>Address: {{ request.user.address_line1 }}, {{ request.user.city }}, {{ request.user.state }} - {{ request.user.pincode }}</p>
+    {% if request.user.profile_pic %}
+        <img src="{{ request.user.profile_pic.url }}" width="150" class="rounded">
+    {% endif %}
+</div>
+
+<a href="/blog/create/" class="btn btn-primary mt-3">Create Blog</a>
+<a href="/blogs/" class="btn btn-secondary mt-3">View All Blogs</a>
+{% endblock %}
